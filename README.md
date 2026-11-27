@@ -1,99 +1,76 @@
-﻿# 📁 Gestión Documental DMS — Sistema de Control de Documentos Empresariales
+# Document Management DMS
 
-> Sistema corporativo para la administración, control de versiones y auditoría de documentos sensibles. Diseñado para empresas que necesitan trazabilidad y seguridad en su gestión documental.
+A portfolio document management app built with Laravel. Authenticated users can upload files, add versions, preview or download previous versions, and follow status changes and activity from a shared workspace.
 
-[![Demo en vivo](https://img.shields.io/badge/Demo-Live-brightgreen?style=for-the-badge)](https://gestion-documental-dms-production.up.railway.app/dashboard)
-[![Stack](https://img.shields.io/badge/Stack-PHP%20%7C%20MySQL%20%7C%20Railway-purple?style=for-the-badge&logo=php)](https://php.net)
+[Live demo](https://gestion-documental-dms-production.up.railway.app/)
 
----
+> **Portfolio project:** Use sample documents only. The current application is a demonstration, not a production-ready repository for confidential business records.
 
-## 🔴 El Problema
+## What the app does
 
-La empresa manejaba documentos sensibles sin ningún sistema de control:
+- Shows document totals by status and recent documents on the dashboard.
+- Creates documents with a title, description, and an initial file upload (maximum 10 MB).
+- Adds new file versions with a change summary and keeps previous versions available for preview and download.
+- Moves documents through draft, pending, approved, and rejected states. Approval and rejection require a reviewer or admin role.
+- Records document creation, views, previews, downloads, version uploads, and status changes in an activity log.
+- Provides English and Spanish interface selection.
+- Includes Laravel authentication, profile management, and a responsive interface.
 
-- ❌ Documentos críticos guardados en carpetas compartidas sin versionado
-- ❌ Sin auditoría de quién accedió o modificó cada documento
-- ❌ Riesgo de pérdida de información o accesos no autorizados
-- ❌ Sin distinción entre permisos de staff y administración
+**Access scope:** The current document routes require a signed-in user. They do not enforce per-document confidentiality: authenticated users can list, open, preview, and download documents. Do not upload sensitive files or describe this demo as having document-level access control.
 
-## ✅ La Solución
+## Stack
 
-Sistema DMS completo con control de acceso por roles y trazabilidad total:
+| Layer | Technology |
+| --- | --- |
+| Backend | PHP 8.3+, Laravel 13, Eloquent |
+| Interface | Blade, Tailwind CSS, Alpine.js |
+| Assets | Vite |
+| Database | SQLite by default; Laravel also supports other configured database drivers |
+| Deployment | Railway demo |
 
-- 🔐 **RBAC** (Role-Based Access Control) — Admin y Staff con permisos diferenciados
-- 📂 **Control de versiones** — historial completo de cambios por documento
-- 🔍 **Búsqueda avanzada** — filtrado por categoría, fecha, autor y estado
-- 📋 **Auditoría completa** — log de accesos, modificaciones y descargas
-- ☁️ **Desplegado en Railway** con CI/CD automático
+## Run locally
 
-## 🧠 Reto Técnico Resuelto
-
-El principal reto fue diseñar el **sistema de permisos RBAC** en PHP puro sin framework, garantizando que un usuario Staff no pueda acceder a documentos confidenciales aunque conozca la URL directa. Se implementó verificación de sesión + validación de permisos por middleware en cada endpoint sensible.
-
----
-
-## 🛠️ Stack Tecnológico
-
-| Área | Tecnología |
-|---|---|
-| Backend | PHP 8.x (sin framework) |
-| Base de datos | MySQL con relaciones normalizadas |
-| Hosting | Railway (cloud PaaS) |
-| Auth | Sistema de sesiones PHP + bcrypt |
-| Frontend | Blade templates, CSS, JavaScript vanilla |
-
----
-
-## 🚀 Instalación Local
+Requirements: PHP 8.3 or newer with the SQLite extension, Composer, Node.js, and npm.
 
 ```bash
 git clone https://github.com/carlos2024r3223rw/gestion-documental-dms.git
 cd gestion-documental-dms
-
-# Configurar la base de datos
-# 1. Crear una base de datos MySQL
-# 2. Importar el esquema
-mysql -u root -p nombre_db < database/schema.sql
-
-# Configurar las variables de entorno
+composer install
 cp .env.example .env
-# Editar .env con tus credenciales de DB
+php artisan key:generate
+php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+php artisan migrate --seed
+npm install
 ```
 
----
+Start the Laravel server and Vite in separate terminals:
 
-## 🔑 Acceso Demo (Producción)
-
-| Rol | Email | Contraseña |
-|---|---|---|
-| Administrador | `jefe@admin.com` | `password123` |
-| Staff | `user@admin.com` | `password123` |
-
-🔗 **Demo:** https://gestion-documental-dms-production.up.railway.app/dashboard
-
----
-
-## 📁 Estructura del Proyecto
-
-```
-gestion-documental-dms/
-├── app/
-│   ├── controllers/       # Lógica de negocio (DocumentController, AuthController)
-│   ├── models/            # Modelos de datos (Document, User, AuditLog)
-│   ├── middleware/        # Verificación de sesión y permisos RBAC
-│   └── views/             # Templates Blade
-├── database/
-│   └── schema.sql         # Estructura completa de la BD
-├── public/                # Entry point, assets CSS/JS
-└── config/                # Configuración de BD y constantes
+```bash
+php artisan serve
 ```
 
----
+```bash
+npm run dev
+```
 
-## 👤 Autor
+Open the local address printed by `php artisan serve`. The example environment uses SQLite; configure `.env` before migrating if you prefer another supported database. Uploaded documents use Laravel's private local storage.
 
-**Carlos Manuel Martínez Lima** — Full Stack Developer · Especialista SaaS & eCommerce
+Run `php artisan migrate --seed` to populate the local demo users. Review the seeder and replace its sample credentials before any shared deployment. Availability of demo accounts on the live site has not been verified.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-webcarlos--jet.vercel.app-blue?style=flat-square)](https://webcarlos-jet.vercel.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/carlos-manuel-martinez-lima-ba238a1a9/)
-[![Email](https://img.shields.io/badge/Email-cm7887575%40gmail.com-red?style=flat-square&logo=gmail)](mailto:cm7887575@gmail.com)
+## Project map
+
+- `app/Http/Controllers/` — dashboard, document workflow, authentication, and profile controllers.
+- `app/Models/` — users, documents, document versions, and activity logs.
+- `database/migrations/` — Laravel schema migrations.
+- `database/seeders/` — local demonstration users.
+- `resources/views/` — Blade pages and components.
+- `routes/web.php` — dashboard, documents, language selection, and profile routes.
+- `resources/js/` and `resources/css/` — frontend assets.
+
+## Current limitations
+
+The role check applies to approval and rejection, but the application does not provide document-level authorization. Audit entries record actions in the app; they should not be treated as a complete compliance or security audit. Review authentication, authorization, file validation, storage, and deployment settings before adapting this project to real organizational data.
+
+## Author
+
+Carlos Manuel Martínez Lima · [Portfolio](https://www.webcarlos.dev) · [LinkedIn](https://www.linkedin.com/in/carlos-manuel-martinez-lima-ba238a1a9/)
