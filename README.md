@@ -71,7 +71,8 @@ Run `php artisan migrate --seed` to populate the local demo users. Review the se
   home
   <img width="1852" height="942" alt="image" src="https://github.com/user-attachments/assets/51a39b84-f5c5-42ba-8917-8b8a0974d029" />
 List documents upload
-<img width="1833" height="932" alt="Captura de pantalla 2026-11-27 165555" src="https://github.com/user-attachments/assets/a900aab4-6957-4c4c-aac2-0b1f729627b5" />
+<img width="1712" height="726" alt="image" src="https://github.com/user-attachments/assets/27b4de6e-2151-43b4-89f4-350f8f433f7f" />
+
 
 
 
