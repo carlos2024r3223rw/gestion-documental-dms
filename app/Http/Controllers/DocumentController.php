@@ -53,7 +53,7 @@ class DocumentController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        return redirect()->route('documents.index')->with('success', 'Documento subido correctamente.');
+        return redirect()->route('documents.index')->with('success', __('Documento subido correctamente.'));
     }
 
     public function show(\Illuminate\Http\Request $request, \App\Models\Document $document)
@@ -137,7 +137,7 @@ class DocumentController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        return back()->with('success', 'Nueva versión subida correctamente.');
+        return back()->with('success', __('Nueva versión subida correctamente.'));
     }
 
     public function updateStatus(\Illuminate\Http\Request $request, \App\Models\Document $document)
@@ -160,6 +160,6 @@ class DocumentController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        return back()->with('success', 'Estado actualizado a ' . ucfirst($request->status) . '.');
+        return back()->with('success', __('Estado actualizado a :status.', ['status' => __(['draft' => 'Borrador', 'pending' => 'Pendiente', 'approved' => 'Aprobado', 'rejected' => 'Rechazado'][$request->status])]));
     }
 }
