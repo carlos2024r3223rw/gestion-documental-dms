@@ -67,6 +67,14 @@ Run `php artisan migrate --seed` to populate the local demo users. Review the se
 - `routes/web.php` — dashboard, documents, language selection, and profile routes.
 - `resources/js/` and `resources/css/` — frontend assets.
 
+  screhots
+  home
+  <img width="1852" height="942" alt="image" src="https://github.com/user-attachments/assets/51a39b84-f5c5-42ba-8917-8b8a0974d029" />
+List documents upload
+<img width="1833" height="932" alt="Captura de pantalla 2026-11-27 165555" src="https://github.com/user-attachments/assets/a900aab4-6957-4c4c-aac2-0b1f729627b5" />
+
+
+
 ## Current limitations
 
 The role check applies to approval and rejection, but the application does not provide document-level authorization. Audit entries record actions in the app; they should not be treated as a complete compliance or security audit. Review authentication, authorization, file validation, storage, and deployment settings before adapting this project to real organizational data.
