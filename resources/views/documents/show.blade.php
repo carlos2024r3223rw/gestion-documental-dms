@@ -42,7 +42,7 @@
                                 </div>
                                 <div>
                                     <p class="text-xs font-bold text-gray-500 uppercase">{{ __('Propietario') }}</p>
-                                    <p class="text-sm text-gray-800 mt-1 font-medium">{{ $document->user->name }}</p>
+                                    <p class="text-sm text-gray-800 mt-1 font-medium">{{ __($document->user->name) }}</p>
                                 </div>
                                 <div>
                                     <p class="text-xs font-bold text-gray-500 uppercase">{{ __('Fecha de Creación') }}</p>
@@ -135,7 +135,7 @@
                                                     <div class="min-w-0 flex-1 pt-1.5 flex justify-between space-x-4">
                                                         <div>
                                                             <p class="text-sm text-gray-500">
-                                                                {{ __('Subido por') }} <span class="font-medium text-gray-900">{{ $version->uploader->name }}</span>
+                                                                {{ __('Subido por') }} <span class="font-medium text-gray-900">{{ __($version->uploader->name) }}</span>
                                                             </p>
                                                             <p class="text-sm text-gray-800 font-medium mt-1">"{{ $version->change_summary }}"</p>
                                                         </div>
@@ -187,7 +187,7 @@
                                                     </div>
                                                     <div class="min-w-0 flex-1 py-0">
                                                         <div class="text-xs text-gray-500">
-                                                            <span class="font-medium text-gray-900">{{ $log->user ? $log->user->name : 'Sistema' }}</span>
+                                                            <span class="font-medium text-gray-900">{{ $log->user ? __($log->user->name) : __('Sistema') }}</span>
                                                             <span class="text-gray-400"> ({{ $log->ip_address }}) </span>
                                                             <span class="whitespace-nowrap">{{ $log->created_at->format('d/m/Y H:i:s') }}</span>
                                                         </div>
