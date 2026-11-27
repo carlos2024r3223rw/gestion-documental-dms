@@ -44,5 +44,11 @@
     "Ver (Preview)": "View (Preview)",
     "Descargar": "Download",
     "Registro de Auditoría (Logs)": "Audit Log",
-    "Previsualización de Documento": "Document Preview"
+    "Previsualización de Documento": "Document Preview",
+    "Empleado Normal": "Demo Staff",
+    "Jefe Admin": "Demo Admin",
+    "Sistema": "System",
+    "Documento subido correctamente.": "Document uploaded successfully.",
+    "Nueva versión subida correctamente.": "New version uploaded successfully.",
+    "Estado actualizado a :status.": "Status updated to :status."
 }
