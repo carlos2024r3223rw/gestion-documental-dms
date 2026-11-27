@@ -58,7 +58,7 @@
                                             </div>
                                         </td>
                                         <td class="px-6 py-5 whitespace-nowrap text-sm text-gray-600 font-medium">
-                                            {{ $doc->user->name }}
+                                            {{ __($doc->user->name) }}
                                         </td>
                                         <td class="px-6 py-5 whitespace-nowrap">
                                             <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
