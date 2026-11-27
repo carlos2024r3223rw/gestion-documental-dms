@@ -57,24 +57,25 @@ Open the local address printed by `php artisan serve`. The example environment u
 
 Run `php artisan migrate --seed` to populate the local demo users. Review the seeder and replace its sample credentials before any shared deployment. Availability of demo accounts on the live site has not been verified.
 
+## Screenshots
+
+| Home | Document list and upload |
+| :---: | :---: |
+| <img width="1852" height="942" alt="Document Management DMS home dashboard" src="https://github.com/user-attachments/assets/51a39b84-f5c5-42ba-8917-8b8a0974d029" /> | <img width="1685" height="621" alt="Document list with upload option" src="https://github.com/user-attachments/assets/5070f169-814e-4c52-af87-1d763d5d4320" /> |
+
+| Employee dashboard | Activity tracking and supervision |
+| :---: | :---: |
+| <img width="1857" height="938" alt="Employee dashboard" src="https://github.com/user-attachments/assets/7527d080-b5d2-4047-ac10-231ca0b8d4f2" /> | <img width="1726" height="822" alt="Activity log showing actions by other employees" src="https://github.com/user-attachments/assets/186a3cc9-98ea-4c88-9af8-bd8114b032d8" /> |
+
 ## Project map
 
-- `app/Http/Controllers/` — dashboard, document workflow, authentication, and profile controllers.
-- `app/Models/` — users, documents, document versions, and activity logs.
-- `database/migrations/` — Laravel schema migrations.
-- `database/seeders/` — local demonstration users.
-- `resources/views/` — Blade pages and components.
-- `routes/web.php` — dashboard, documents, language selection, and profile routes.
-- `resources/js/` and `resources/css/` — frontend assets.
-
-  screhots
-  home
-  <img width="1852" height="942" alt="image" src="https://github.com/user-attachments/assets/51a39b84-f5c5-42ba-8917-8b8a0974d029" />
-List documents upload
-<img width="1712" height="726" alt="image" src="https://github.com/user-attachments/assets/27b4de6e-2151-43b4-89f4-350f8f433f7f" />
-
-
-
+- `app/Http/Controllers/`: dashboard, document workflow, authentication, and profile controllers.
+- `app/Models/`: users, documents, document versions, and activity logs.
+- `database/migrations/`: Laravel schema migrations.
+- `database/seeders/`: local demonstration users.
+- `resources/views/`: Blade pages and components.
+- `routes/web.php`: dashboard, documents, language selection, and profile routes.
+- `resources/js/` and `resources/css/`: frontend assets.
 
 ## Current limitations
 
