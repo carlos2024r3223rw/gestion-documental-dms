@@ -102,7 +102,7 @@
                                     </div>
                                     <div>
                                         <label for="file" class="block text-sm font-bold text-gray-700 mb-2">{{ __('Archivo Nuevo') }} <span class="text-red-500">*</span></label>
-                                        <input type="file" name="file" required class="w-full border border-gray-300 p-1.5 rounded-lg text-sm">
+                                        <input type="file" name="file" accept=".pdf,.docx,.xlsx,.png,.jpg,.jpeg" required class="w-full border border-gray-300 p-1.5 rounded-lg text-sm">
                                     </div>
                                 </div>
                                 <div class="flex justify-end">

@@ -9,12 +9,13 @@ A portfolio document management app built with Laravel. Authenticated users can 
 ## What the app does
 
 - Shows document totals by status and recent documents on the dashboard.
-- Creates documents with a title, description, and an initial file upload (maximum 10 MB).
+- Creates documents with a title, description, and an initial file upload (maximum 10 MB; PDF, DOCX, XLSX, PNG, or JPG).
 - Adds new file versions with a change summary and keeps previous versions available for preview and download.
 - Moves documents through draft, pending, approved, and rejected states. Approval and rejection require a reviewer or admin role.
 - Records document creation, views, previews, downloads, version uploads, and status changes in an activity log.
 - Provides English and Spanish interface selection.
 - Includes Laravel authentication, profile management, and a responsive interface.
+- Uses seeded demo accounts; public self-registration is disabled. Upload endpoints are rate limited to 10 requests per hour per account and route.
 
 **Access scope:** The current document routes require a signed-in user. They do not enforce per-document confidentiality: authenticated users can list, open, preview, and download documents. Do not upload sensitive files or describe this demo as having document-level access control.
 
@@ -55,7 +56,7 @@ npm run dev
 
 Open the local address printed by `php artisan serve`. The example environment uses SQLite; configure `.env` before migrating if you prefer another supported database. Uploaded documents use Laravel's private local storage.
 
-Run `php artisan migrate --seed` to populate the local demo users. Review the seeder and replace its sample credentials before any shared deployment. Availability of demo accounts on the live site has not been verified.
+Run `php artisan migrate --seed` to populate the local demo users. The public demo intentionally shares sample credentials; never reuse them for other services. The database stores document metadata, while files use Laravel's private local storage. On Railway this file storage is ephemeral, so uploaded files may disappear after a restart even when their database records remain.
 
 ## Screenshots
 

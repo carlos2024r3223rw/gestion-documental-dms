@@ -22,7 +22,7 @@ class DocumentController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'file' => 'required|file|max:10240', // max 10MB
+            'file' => 'required|file|mimes:pdf,docx,xlsx,png,jpg,jpeg|extensions:pdf,docx,xlsx,png,jpg,jpeg|max:10240', // max 10MB
         ]);
 
         $document = \App\Models\Document::create([
@@ -83,7 +83,14 @@ class DocumentController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        return response()->download(storage_path('app/private/' . $version->file_path), $version->original_name);
+        $filePath = storage_path('app/private/' . $version->file_path);
+        if (!is_file($filePath)) {
+            abort(404, 'Archivo no encontrado');
+        }
+
+        return response()->download($filePath, $version->original_name, [
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function preview(\Illuminate\Http\Request $request, \App\Models\DocumentVersion $version)
@@ -97,18 +104,30 @@ class DocumentController extends Controller
         ]);
 
         $filePath = storage_path('app/private/' . $version->file_path);
-        
-        if (!file_exists($filePath)) {
+
+        if (!is_file($filePath)) {
             abort(404, 'Archivo no encontrado');
         }
 
-        return response()->file($filePath);
+        // Legacy uploads may include HTML or SVG. Never render those inline.
+        $inlineTypes = ['application/pdf', 'image/png', 'image/jpeg'];
+        $mimeType = mime_content_type($filePath);
+        if (!in_array($mimeType, $inlineTypes, true)) {
+            return response()->download($filePath, $version->original_name, [
+                'X-Content-Type-Options' => 'nosniff',
+            ]);
+        }
+
+        return response()->file($filePath, [
+            'Content-Type' => $mimeType,
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function storeVersion(\Illuminate\Http\Request $request, \App\Models\Document $document)
     {
         $request->validate([
-            'file' => 'required|file|max:10240',
+            'file' => 'required|file|mimes:pdf,docx,xlsx,png,jpg,jpeg|extensions:pdf,docx,xlsx,png,jpg,jpeg|max:10240',
             'change_summary' => 'required|string|max:255',
         ]);
 

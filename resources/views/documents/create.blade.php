@@ -45,7 +45,7 @@
                                         <div class="flex text-sm text-gray-600 justify-center">
                                             <label for="file" class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none p-1">
                                                 <span>Haz clic para seleccionar un archivo</span>
-                                                <input id="file" name="file" type="file" class="sr-only" required onchange="updateFileName(this)">
+                                                <input id="file" name="file" type="file" accept=".pdf,.docx,.xlsx,.png,.jpg,.jpeg" class="sr-only" required onchange="updateFileName(this)">
                                             </label>
                                         </div>
                                         <p class="text-xs text-gray-500">PDF, DOCX, XLSX, PNG, JPG</p>
